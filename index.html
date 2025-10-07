@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Formatter & Cleaner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .formatter-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .formatter-btn.active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        /* Custom scrollbar for webkit browsers */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: #4b5563;
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-7xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Text Formatter & Cleaner</h1>
+            <p class="mt-2 text-lg text-gray-400">Your one-stop utility for cleaning, formatting, and converting text.</p>
+        </header>
+
+        <!-- Formatter Mode Buttons -->
+        <div id="formatters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+            <button data-format="clean" class="formatter-btn active bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">Cleaner</button>
+            <button data-format="json" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">JSON Beautify</button>
+            <button data-format="slugify" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">Slugify</button>
+            <button data-format="camelCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">camelCase</button>
+            <button data-format="pascalCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">PascalCase</button>
+            <button data-format="kebabCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">kebab-case</button>
+            <button data-format="snakeCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">snake_case</button>
+            <button data-format="upperCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">UPPERCASE</button>
+            <button data-format="lowerCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">lowercase</button>
+            <button data-format="sentenceCase" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">Sentence case</button>
+            <button data-format="capitalizeWords" class="formatter-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm">Capitalize Words</button>
+        </div>
+
+        <!-- Input / Output Text Areas -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Input Section -->
+            <div>
+                <label for="inputText" class="block text-sm font-medium text-gray-300 mb-2">Input</label>
+                <textarea 
+                    id="inputText" 
+                    rows="15"
+                    class="block w-full bg-gray-800 border-gray-600 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-gray-200 p-4 placeholder-gray-500"
+                    placeholder="Paste your messy text here..."
+                ></textarea>
+            </div>
+
+            <!-- Output Section -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label for="outputText" class="block text-sm font-medium text-gray-300">Output</label>
+                    <button id="copyButton" class="flex items-center bg-green-600 hover:bg-green-700 text-white font-medium py-1 px-3 rounded-lg text-sm transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard mr-2" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        Copy
+                    </button>
+                </div>
+                <textarea 
+                    id="outputText" 
+                    rows="15"
+                    class="block w-full bg-gray-800 border-gray-600 rounded-lg shadow-sm text-gray-200 p-4"
+                    readonly
+                    placeholder="Result will appear here..."
+                ></textarea>
+            </div>
+        </main>
+        
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            const formatterButtonsContainer = document.getElementById('formatters');
+            const copyButton = document.getElementById('copyButton');
+
+            // Initial state
+            let activeFormatter = 'clean';
+
+            // --- Formatter Functions ---
+            const formatters = {
+                clean: (text) => {
+                    const lines = text.split('\n')
+                        .map(line => line.trim())
+                        .filter(line => line.length > 0);
+                    const uniqueLines = [...new Set(lines)];
+                    return uniqueLines.join('\n');
+                },
+                json: (text) => {
+                    try {
+                        const parsed = JSON.parse(text);
+                        return JSON.stringify(parsed, null, 2);
+                    } catch (error) {
+                        return `Error: Invalid JSON.\n${error.message}`;
+                    }
+                },
+                slugify: (text) => {
+                    const a = 'àáâäæãåāăąçćčđďèéêëēėęěğǵḧîïíīįìłḿñńǹňôöòóœøōõőṕŕřßśšşșťțûüùúūǘůűųẃẍÿýžźż·/_,:;'
+                    const b = 'aaaaaaaaaacccddeeeeeeeegghiiiiiilmnnnnoooooooooprrsssssttuuuuuuuuuwxyyzzz------'
+                    const p = new RegExp(a.split('').join('|'), 'g')
+
+                    return text.toString().toLowerCase()
+                        .replace(/\s+/g, '-') // Replace spaces with -
+                        .replace(p, c => b.charAt(a.indexOf(c))) // Replace special characters
+                        .replace(/&/g, '-and-') // Replace & with 'and'
+                        .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+                        .replace(/\-\-+/g, '-') // Replace multiple - with single -
+                        .replace(/^-+/, '') // Trim - from start of text
+                        .replace(/-+$/, '') // Trim - from end of text
+                },
+                camelCase: (text) => {
+                    return text.replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => 
+                        index === 0 ? word.toLowerCase() : word.toUpperCase()
+                    ).replace(/\s+/g, '').replace(/[-_]/g, '');
+                },
+                pascalCase: (text) => {
+                    return text.replace(/(?:^\w|[A-Z]|\b\w)/g, (word) =>
+                        word.toUpperCase()
+                    ).replace(/\s+/g, '').replace(/[-_]/g, '');
+                },
+                kebabCase: (text) => {
+                    return text.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)
+                        .map(x => x.toLowerCase())
+                        .join('-');
+                },
+                snakeCase: (text) => {
+                     return text.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)
+                        .map(x => x.toLowerCase())
+                        .join('_');
+                },
+                upperCase: (text) => text.toUpperCase(),
+                lowerCase: (text) => text.toLowerCase(),
+                sentenceCase: (text) => {
+                    return text.toLowerCase().replace(/(^\s*\w|[\.\!\?]\s*\w)/g, c => c.toUpperCase());
+                },
+                capitalizeWords: (text) => {
+                    return text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+                }
+            };
+            
+            // --- Core Logic ---
+            function applyFormatting() {
+                const input = inputText.value;
+                if (formatters[activeFormatter]) {
+                    outputText.value = formatters[activeFormatter](input);
+                }
+            }
+
+            // --- Event Listeners ---
+            inputText.addEventListener('input', applyFormatting);
+
+            formatterButtonsContainer.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const format = e.target.dataset.format;
+                    if (format) {
+                        // Update active button style
+                        formatterButtonsContainer.querySelector('.active').classList.remove('active', 'bg-indigo-600');
+                        e.target.classList.add('active', 'bg-indigo-600');
+                        
+                        // Set active formatter and apply
+                        activeFormatter = format;
+                        applyFormatting();
+                    }
+                }
+            });
+
+            copyButton.addEventListener('click', () => {
+                if (!outputText.value) return;
+
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = outputText.value;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyButton.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg mr-2" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022z"/></svg>
+                        Copied!`;
+                    setTimeout(() => {
+                        copyButton.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard mr-2" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        Copy`;
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            // Initial format on load if there's text
+            if (inputText.value) {
+                applyFormatting();
+            }
+        });
+    </script>
+</body>
+</html>
